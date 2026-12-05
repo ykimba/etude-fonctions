@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Étude de Fonctions Complète</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --light: #dbeafe;
+      --blue: #1976d2;
+      --purple: #8e44ad;
+      --red: #be2814;
+      --green: #2e7d32;
+      --bg: #f1f5f9;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: #0f172a; }
+    header { background: var(--primary); color: #fff; padding: 14px; text-align: center; font-weight: 700; font-size: 1.2rem; }
+    .container { max-width: 1260px; margin: 16px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .sec-title { background: var(--light); color: var(--primary); font-weight: 700; padding: 7px 12px; border-radius: 6px; margin-bottom: 10px; }
+    .grid-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: #475569; }
+    input[type="text"], input[type="number"] { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-family: monospace; font-size: 0.95rem; }
+    .btn-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    button { border: none; border-radius: 7px; padding: 10px 15px; font-weight: 600; color: #fff; cursor: pointer; }
+    .btn-run { background: #16a34a; }
+    .btn-anim { background: #2563eb; }
+    .btn-int { background: #0d9488; }
+    .btn-exp { background: #475569; }
+    .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    table.res { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.res td { padding: 6px 10px; border-bottom: 1px solid #e2e8f0; }
+    table.res td:first-child { font-weight: 600; background: #f8fafc; width: 38%; }
+
+    /* Tableaux de variations */
+    .var-wrap { overflow-x: auto; padding-bottom: 6px; }
+    table.vt {
+      border-collapse: collapse;
+      margin: 6px 0 14px 0;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+      border: 2px solid #1e293b;
+      background: #ffffff;
+    }
+    table.vt td {
+      padding: 4px 8px;
+      min-width: 46px;
+      position: relative;
+      vertical-align: middle;
+    }
+    .vx { background: #f8fafc; border-bottom: 1px solid #334155; height: 30px; }
+    .vp { border-bottom: 1px solid #334155; height: 30px; }
+    .vl { background: #f1f5f9; border-right: 2px solid #1e293b; width: 56px; }
+    .db-full {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 4px;
+      transform: translateX(-50%);
+      border-left: 1.2px solid var(--red);
+      border-right: 1.2px solid var(--red);
+      pointer-events: none;
+    }
+    .db-left {
+      position: absolute;
+      top: 0; bottom: 0; left: 3px;
+      width: 4px;
+      border-left: 1.2px solid var(--red);
+      border-right: 1.2px solid var(--red);
+      pointer-events: none;
+    }
+    .db-p {
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      border-left: 1.2px solid var(--red);
+      border-right: 1.2px solid var(--red);
+      vertical-align: middle;
+    }
+
+    /* Graphique */
+    .canvas-box { width: 100%; height: 460px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; margin-top: 8px; font-weight: 600; }
+
+    @media print {
+      .no-print { display: none !important; }
+      .card { border: none; padding: 4px 0; }
+      .canvas-box { height: 350px; }
+      .page-break {
+        break-before: page;
+        page-break-before: always;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>&Eacute;TUDE DE FONCTION COMPL&Egrave;TE</header>
+
+<div class="container">
+  <div class="card">
+    <div class="sec-title">1. SYNTH&Egrave;SE DE L'&Eacute;TUDE</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #1976d2; border-radius: 6px; padding: 10px 12px;">
+        <div style="font-weight: 700; color: #1e3a8a; margin-bottom: 4px; font-size: 0.92rem;">&#128269; Analyse compl&egrave;te</div>
+        <div style="font-size: 0.85rem; color: #334155; line-height: 1.4;">Domaine de d&eacute;finition, limites aux bornes et aux asymptotes, asymptotes verticales/obliques, d&eacute;riv&eacute;es symboliques et intersections <b>f(x) = g(x)</b>.</div>
+      </div>
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #be2814; border-radius: 6px; padding: 10px 12px;">
+        <div style="font-weight: 700; color: #991b1b; margin-bottom: 4px; font-size: 0.92rem;">&#128202; Tableaux de variations</div>
+        <div style="font-size: 0.85rem; color: #334155; line-height: 1.4;">Fl&egrave;ches diagonales et doubles barres rouges fines centr&eacute;es sur les valeurs interdites et points anguleux.</div>
+      </div>
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0d9488; border-radius: 6px; padding: 10px 12px;">
+        <div style="font-weight: 700; color: #115e59; margin-bottom: 4px; font-size: 0.92rem;">&int; Calcul int&eacute;gral et aire</div>
+        <div style="font-size: 0.85rem; color: #334155; line-height: 1.4;">Int&eacute;gration num&eacute;rique haute pr&eacute;cision (m&eacute;thode de Simpson), accompagn&eacute;e du coloriage sur <b>[a ; b]</b>.</div>
+      </div>
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #8e44ad; border-radius: 6px; padding: 10px 12px;">
+        <div style="font-weight: 700; color: #6b21a8; margin-bottom: 4px; font-size: 0.92rem;">&#128200; Graphique dynamique et anim&eacute;</div>
+        <div style="font-size: 0.85rem; color: #334155; line-height: 1.4;">Cadrage automatique des axes, trac&eacute;s complets, tangentes fl&eacute;ch&eacute;es et animation continue r&eacute;glable.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <div class="sec-title">PARAM&Egrave;TRES DES FONCTIONS &amp; INT&Eacute;GRALE</div>
+    <div class="grid-in">
+      <div class="field">
+        <label>Fonction principale f(x)</label>
+        <input id="exprF" type="text" value="ln(x)">
+      </div>
+      <div class="field">
+        <label>Fonction secondaire g(x) (optionnelle)</label>
+        <input id="exprG" type="text" value="1/(x-2)">
+      </div>
+      <div class="field">
+        <label>Bornes [a ; b] &amp; Vitesse d'animation</label>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span>a=</span><input id="borneA" type="number" step="any" value="0" style="width: 68px">
+          <span>b=</span><input id="borneB" type="number" step="any" value="1" style="width: 68px">
+          <span>Vit : <b id="vitVal" style="display:inline-block; min-width:18px; color:#1e3a8a;">5</b></span>
+          <input id="vitesse" type="range" min="1" max="10" value="5" style="width:105px" oninput="document.getElementById('vitVal').textContent = this.value">
+        </div>
+      </div>
+    </div>
+    <div class="btn-bar">
+      <button id="btnRun" class="btn-run">&#9654; Lancer l'&eacute;tude</button>
+      <button id="btnAnim" class="btn-anim">&#10227; Relancer l'animation</button>
+      <button id="btnInt" class="btn-int">&int; Calculer l'int&eacute;grale</button>
+      <button id="btnExp" class="btn-exp">&#128424; Exporter / Imprimer la fiche</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">2. DONN&Eacute;ES ET R&Eacute;SULTATS ANALYTIQUES</div>
+    <div class="res-grid">
+      <table class="res" id="tableResF"></table>
+      <table class="res" id="tableResG"></table>
+    </div>
+  </div>
+
+  <div class="card page-break">
+    <div class="sec-title">3. TABLEAUX DE VARIATIONS</div>
+    <div id="varTitleF" style="font-weight: 700;"></div>
+    <div class="var-wrap" id="varBoxF"></div>
+    <div id="varTitleG" style="font-weight: 700; margin-top: 10px;"></div>
+    <div class="var-wrap" id="varBoxG"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">4. REPR&Eacute;SENTATION GRAPHIQUE</div>
+    <div class="canvas-box"><canvas id="graphCanvas"></canvas></div>
+    
+    <div class="legend" id="graphLegend">
+      <span id="legF" style="color: #1976d2;">&#9473;&#9473; Courbe f(x)</span>
+      <span id="legAsympF" style="color: #1565c0;">&#9548;&#9548; Asymptotes f(x)</span>
+      <span id="legTanF" style="color: #2e7d32;">&#8596; Tangentes f(x)</span>
+      <span id="legG" style="color: #8e44ad;">&#9473;&#9473; Courbe g(x)</span>
+      <span id="legAsympG" style="color: #d97706;">&#9548;&#9548; Asymptotes g(x)</span>
+      <span id="legTanG" style="color: #c2185b;">&#8596; Tangentes g(x)</span>
+      <span id="legInter" style="color: #d32f2f;">&#9679; Intersections</span>
+    </div>
+        
+  </div>
+</div>
+
+<script>
+const INF = "\u221e";
+const REEL = "\u211d";
+const fnCache = new Map();
+
+function splitTop(s, sep) {
+  const out = []; let d = 0, st = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "(") d++;
+    else if (s[i] === ")") d--;
+    else if (s[i] === sep && d === 0) { out.push(s.slice(st, i)); st = i + 1; }
+  }
+  out.push(s.slice(st));
+  return out;
+}
+
+function evalCond(c, x) {
+  const op = ["<=", ">=", "<", ">", "="].find(o => c.includes(o));
+  if (!op) return false;
+  const i = c.indexOf(op);
+  const a = evalF(c.slice(0, i), x), b = evalF(c.slice(i + op.length), x);
+  if (!isFinite(a) || !isFinite(b)) return false;
+  if (op === "<=") return a <= b;
+  if (op === ">=") return a >= b;
+  if (op === "<") return a < b;
+  if (op === ">") return a > b;
+  return Math.abs(a - b) < 1e-7;
+}
+
+function evalF(expr, xVal) {
+  if (!expr) return NaN;
+  let s = String(expr).toLowerCase().trim().split(" ").join("").replaceAll(",", ".");
+  if (s.startsWith("f(x)=") || s.startsWith("g(x)=")) s = s.slice(5);
+  if (s.startsWith("=")) s = s.slice(1);
+  s = s.replaceAll("ln(", "log(");
+
+  if (s.startsWith("si(") && s.endsWith(")")) {
+    const p = splitTop(s.slice(3, -1), ";");
+    if (p.length === 3) return evalCond(p[0], xVal) ? evalF(p[1], xVal) : evalF(p[2], xVal);
+  }
+
+  let js = s
+    .replaceAll("racine(", "Math.sqrt(")
+    .replaceAll("sqrt(", "Math.sqrt(")
+    .replaceAll("log10(", "Math.log10(")
+    .replaceAll("ln(", "Math.log(")
+    .replaceAll("log(", "Math.log(")
+    .replaceAll("exp(", "Math.exp(")
+    .replaceAll("abs(", "Math.abs(")
+    .replaceAll("sin(", "Math.sin(")
+    .replaceAll("cos(", "Math.cos(")
+    .replaceAll("tan(", "Math.tan(")
+    .replaceAll("pi", "Math.PI")
+    .replaceAll("^", "**");
+
+  let out = "";
+  for (let i = 0; i < js.length; i++) {
+    const ch = js[i];
+    if (i > 0) {
+      const prev = js[i - 1];
+      const prevIsVal = (prev >= "0" && prev <= "9") || prev === ")" || prev === "x";
+      const nextIsTerm = ch === "x" || ch === "(" || ch === "M";
+      if (prevIsVal && nextIsTerm) out += "*";
+    }
+    out += ch;
+  }
+
+  try {
+    const v = new Function("x", "return (" + out + ");")(xVal);
+    return (typeof v === "number" && isFinite(v)) ? v : NaN;
+  } catch (e) {
+    return NaN;
+  }
+}
+function stripParens(u) {
+  u = u.trim();
+  while (u.startsWith("(") && u.endsWith(")")) {
+    let d = 0, ok = true;
+    for (let i = 0; i < u.length - 1; i++) {
+      if (u[i] === "(") d++;
+      else if (u[i] === ")") d--;
+if (d === 0) { ok = false; break; }
+}
+if (ok) u = u.slice(1, -1).trim();
+else break;
+}
+return u;
+}
+
+function findMainOp(s, ops) {
+let d = 0;
+for (let i = s.length - 1; i >= 0; i--) {
+const ch = s[i];
+if (ch === ")") d++;
+else if (ch === "(") d--;
+else if (d === 0 && ops.includes(ch)) {
+if (i > 0 && "*/^+-".includes(s[i - 1])) continue;
+return i;
+}
+}
+return -1;
+}
+
+function deriverSymbolique(expr) {
+  let s = String(expr).toLowerCase().trim().split(" ").join("").replaceAll(",", ".");
+  if (s.startsWith("f(x)=") || s.startsWith("g(x)=")) s = s.slice(5);
+  if (s.startsWith("=")) s = s.slice(1);
+
+  if (s.startsWith("si(") && s.endsWith(")")) {
+    const p = splitTop(s.slice(3, -1), ";");
+    if (p.length === 3) {
+      return "SI(" + p[0] + " ; " + deriverSymbolique(p[1]) + " ; " + deriverSymbolique(p[2]) + ")";
+    }
+  }
+
+  // Insérer * uniquement après un chiffre, une parenthèse fermante ')' ou la variable isolée 'x'
+  let m = "";
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (i > 0) {
+      const p = s[i - 1];
+      const p2 = i > 1 ? s[i - 2] : "";
+      const prevIsVarX = (p === "x") && !(p2 >= "a" && p2 <= "z");
+      const prevIsVal = (p >= "0" && p <= "9") || p === ")" || prevIsVarX;
+      const nextIsTerm = ch === "x" || (ch >= "a" && ch <= "z") || (ch === "(" && prevIsVal);
+      
+      // Ne jamais insérer * entre le nom d'une fonction (lettre a-z sauf x isolé) et sa parenthèse '('
+      if (prevIsVal && nextIsTerm) {
+        m += "*";
+      }
+    }
+    m += ch;
+  }
+  return nettoyerExpression(diffExpr(m));
+}
+
+function nettoyerExpression(str) {
+  let s = str;
+  let prev = "";
+  while (s !== prev) {
+    prev = s;
+    s = s
+      .replaceAll("+ -", "- ")
+      .replaceAll("- -", "+ ")
+      .replace(/\(1\)/g, "1")
+      .replace(/(^|[^a-zA-Z0-9_])\(x\)/g, "$1x")
+      .replace(/\((\d+(?:\.\d+)?)\)/g, "$1")
+      .replace(/(^|[^0-9.])1\*?\(([^()]+)\)/g, "$1($2)")
+      .replace(/(^|[^0-9.])1\*?([a-zA-Z]+)/g, "$1$2")
+      .replace(/\(([^()]+)\)\*1(?![0-9.])/g, "($1)")
+      .replace(/([a-zA-Z0-9_]+)\*1(?![0-9.])/g, "$1");
+  }
+  return stripParens(s);
+}
+
+function diffExpr(u) {
+u = stripParens(u);
+if (!u || !isNaN(Number(u))) return "0";
+if (u === "x") return "1";
+let p = findMainOp(u, "+-");
+if (p > 0) {
+const a = diffExpr(u.slice(0, p)), b = diffExpr(u.slice(p + 1)), op = u[p];
+if (a === "0") return op === "+" ? b : "-(" + b + ")";
+if (b === "0") return a;
+return a + " " + op + " " + b;
+} else if (p === 0 && u[0] === "-") {
+const d = diffExpr(u.slice(1));
+return d === "0" ? "0" : "-(" + d + ")";
+}
+  p = findMainOp(u, "*/");
+  if (p > 0) {
+    const l = stripParens(u.slice(0, p)), r = stripParens(u.slice(p + 1));
+    const dl = diffExpr(l), dr = diffExpr(r);
+    if (u[p] === "*") {
+      if (!isNaN(Number(l))) return l === "1" ? dr : (dr === "0" ? "0" : l + "*(" + dr + ")");
+      if (dl === "0") return l + "*(" + dr + ")";
+      if (dr === "0") return "(" + dl + ")*" + r;
+      return "(" + dl + ")*(" + r + ") + (" + l + ")*(" + dr + ")";
+    } else {
+      if (dl === "0") return "-" + l + "*(" + dr + ") / (" + r + ")^2";
+      return "((" + dl + ")*(" + r + ") - (" + l + ")*(" + dr + ")) / (" + r + ")^2";
+    }
+  }
+p = findMainOp(u, "^");
+if (p > 0) {
+const l = u.slice(0, p), r = u.slice(p + 1);
+if (!isNaN(Number(r))) {
+const n = Number(r), dl = diffExpr(l), pow = n - 1 === 1 ? l : "(" + l + ")^" + (n - 1);
+return dl === "1" ? n + "" + pow : n + "" + pow + "(" + dl + ")";
+}
+}
+if (u.endsWith(")")) {
+const oi = u.indexOf("(");
+if (oi > 0) {
+const fn = u.slice(0, oi), arg = u.slice(oi + 1, -1), da = diffExpr(arg);
+if (fn === "ln" || fn === "log") return "(" + da + ") / (" + arg + ")";
+if (fn === "exp") return "(" + da + ")exp(" + arg + ")";
+if (fn === "sqrt" || fn === "racine") return "(" + da + ") / (2sqrt(" + arg + "))";
+if (fn === "sin") return "(" + da + ")*cos(" + arg + ")";
+if (fn === "cos") return "-(" + da + ")*sin(" + arg + ")";
+if (fn === "tan") return "(" + da + ") / cos(" + arg + ")^2";
+}
+}
+return "d(" + u + ")/dx";
+}
+function formatLim(v) {
+  if (!isFinite(v) || v >= 12) return "+" + INF;
+  if (v <= -12) return "-" + INF;
+  const r = Math.round(v * 100) / 100;
+  return r === 0 ? "0" : String(r).replace(".", ",");
+}
+
+function analyserFonction(expr) {
+  const res = {
+    expr, domMin: -1e5, domMax: 1e5, hasLeft: false, hasRight: false,
+    verts: [], pts: [], hasAsympPos: false, mPos: 0, pPos: 0,
+    hasAsympNeg: false, mNeg: 0, pNeg: 0,
+    domStr: "", limStr: "", asympStr: "", derivStr: deriverSymbolique(expr)
+  };
+  const sMin = -18, sMax = 18, n = 3600, dx = (sMax - sMin) / n;
+  let prevOk = false, prevY = NaN, dyPrev = NaN;
+
+  for (let i = 0; i <= n; i++) {
+    const x = sMin + i * dx, y = evalF(expr, x), ok = isFinite(y) && Math.abs(y) < 1e100;
+    if (!prevOk && ok && i > 0) {
+      let a = x - dx, b = x;
+      for (let s = 0; s < 22; s++) {
+        const m = (a + b) / 2, ym = evalF(expr, m);
+        if (isFinite(ym) && Math.abs(ym) < 1e100) b = m; else a = m;
+      }
+      res.domMin = Math.round(b * 1000) / 1000;
+      res.hasLeft = true;
+      } 
+    else if (prevOk && !ok && i > 0) {
+      const yNext = evalF(expr, x + 0.06);
+      if (isFinite(yNext) && Math.abs(yNext) < 1e100) {
+        const vx = Math.round(x * 100) / 100;
+        if (!res.verts.some(v => Math.abs(v - vx) < 0.15)) res.verts.push(vx);
+      } else {
+        let a = x - dx, b = x;
+        for (let s = 0; s < 22; s++) {
+          const m = (a + b) / 2, ym = evalF(expr, m);
+          if (isFinite(ym) && Math.abs(ym) < 1e100) a = m; else b = m;
+        }
+        res.domMax = Math.round(a * 1000) / 1000;
+        res.hasRight = true;
+      }
+    } else if (prevOk && ok && i > 0 && Math.abs(y - prevY) > 15 && Math.sign(y) !== Math.sign(prevY)) {
+      let a = x - dx, b = x;
+      for (let s = 0; s < 20; s++) {
+        const m = (a + b) / 2, ym = evalF(expr, m);
+        if (!isFinite(ym) || Math.sign(ym) === Math.sign(prevY)) a = m; else b = m;
+      }
+      const vx = Math.round(((a + b) / 2) * 100) / 100;
+      if (!res.verts.some(v => Math.abs(v - vx) < 0.15)) res.verts.push(vx);
+    }
+
+    const h = 1e-4, yp = evalF(expr, x + h), ym = evalF(expr, x - h);
+    if (ok && isFinite(yp) && isFinite(ym)) {
+      const pG = (y - ym) / h, pD = (yp - y) / h, dy = (pG + pD) / 2;
+      if (Math.abs(pG - pD) > 1.2 && (Math.abs(pG) < 250 || Math.abs(pD) < 250)) {
+        const ax = Math.round(x * 100) / 100, ay = Math.round(evalF(expr, ax) * 100) / 100;
+        if (!res.pts.some(p => Math.abs(p.x - ax) < 0.08)) res.pts.push({ x: ax, y: ay, type: "E", ang: true, pG, pD });
+      } else if (isFinite(dyPrev) && Math.abs(dy) < 20 && Math.abs(dyPrev) < 20 && (Math.abs(dy) > 0.002 || Math.abs(dyPrev) > 0.002)) {
+        if ((dyPrev <= 0 && dy >= 0) || (dyPrev >= 0 && dy <= 0)) {
+          let a = x - dx, b = x;
+          for (let s = 0; s < 16; s++) {
+            const m = (a + b) / 2, dm = (evalF(expr, m + h) - evalF(expr, m - h)) / (2 * h);
+            if (Math.sign(dm) === Math.sign(dyPrev)) a = m; else b = m;
+          }
+          const ex = Math.round(((a + b) / 2) * 100) / 100, ey = Math.round(evalF(expr, ex) * 100) / 100;
+          if (!res.pts.some(p => Math.abs(p.x - ex) < 0.1)) res.pts.push({ x: ex, y: ey, type: "E", ang: false, pG: 0, pD: 0 });
+        }
+      }
+      dyPrev = dy;
+    } else {
+      dyPrev = NaN;
+    }
+    prevOk = ok;
+    prevY = y;
+  }
+
+  if (isFinite(evalF(expr, sMin))) { res.hasLeft = false; res.domMin = -1e5; }
+  if (isFinite(evalF(expr, sMax))) { res.hasRight = false; res.domMax = 1e5; }
+  res.verts = res.verts.filter(v => !(res.hasLeft && Math.abs(v - res.domMin) < 0.05) && !(res.hasRight && Math.abs(v - res.domMax) < 0.05));
+
+  res.pts = res.pts.filter(p => !res.verts.some(v => Math.abs(p.x - v) < 0.25));
+
+  for (const v of res.verts) {
+    if (!(res.hasLeft && Math.abs(v - res.domMin) < 0.05) && !(res.hasRight && Math.abs(v - res.domMax) < 0.05)) {
+      res.pts.push({ x: v, y: 0, type: "V", ang: false });
+    }
+  }
+  res.pts.sort((a, b) => a.x - b.x);
+
+  const lS = res.hasLeft ? "]" + res.domMin : "]-" + INF;
+  const rS = res.hasRight ? res.domMax + "[" : "+" + INF + "[";
+  res.domStr = (!res.hasLeft && !res.hasRight) ? (res.verts.length ? REEL + " \\ {" + res.verts.join(" ; ") + "}" : REEL) : (lS + " ; " + rS);
+
+  const limL = evalF(expr, res.hasLeft ? res.domMin + 1e-6 : -1e8), limR = evalF(expr, res.hasRight ? res.domMax - 1e-6 : 1e8);
+  const lp = ["En " + lS.replace("]", "") + " : " + formatLim(limL)];
+  res.pts.filter(p => p.type === "V").forEach(p => {
+    lp.push("En " + p.x + "- : " + (evalF(expr, p.x - 0.01) >= 0 ? "+" + INF : "-" + INF));
+    lp.push("En " + p.x + "+ : " + (evalF(expr, p.x + 0.01) >= 0 ? "+" + INF : "-" + INF));
+  });
+  lp.push("En " + rS.replace("[", "") + " : " + formatLim(limR));
+  res.limStr = lp.join(" | ");
+
+  const al = res.pts.filter(p => p.type === "V").map(p => "Verticale : x = " + p.x);
+  if (res.hasLeft && Math.abs(limL) >= 18) al.push("Verticale : x = " + res.domMin);
+  if (res.hasRight && Math.abs(limR) >= 18) al.push("Verticale : x = " + res.domMax);
+
+  // Asymptote ou branche parabolique en +infini
+  if (!res.hasRight) {
+    const x1 = 1e5, x2 = 2e5, x3 = 1e7;
+    const y1 = evalF(expr, x1), y2 = evalF(expr, x2), y3 = evalF(expr, x3);
+    if (isFinite(y1) && isFinite(y2) && isFinite(y3)) {
+      const m = (y2 - y1) / (x2 - x1);
+      const p = y1 - m * x1;
+      const ecart = Math.abs(y3 - (m * x3 + p));
+      if (isFinite(m) && Math.abs(m) < 50 && isFinite(p) && Math.abs(p) < 100 && ecart < 0.05) {
+        res.hasAsympPos = true;
+        res.mPos = Math.round(m * 100) / 100;
+        res.pPos = Math.round(p * 100) / 100;
+        al.push(res.mPos === 0
+          ? "Horizontale (+" + INF + ") : y = " + res.pPos
+          : "Oblique (+" + INF + ") : y = " + res.mPos + "x " + (res.pPos >= 0 ? "+ " : "- ") + Math.abs(res.pPos));
+      } else if (Math.abs(y3 / x3) < 0.001 && Math.abs(y3) > 10) {
+        al.push("Branche parabolique (+" + INF + ") de direction (Ox)");
+      } else if (Math.abs(y3 / x3) > 1000) {
+        al.push("Branche parabolique (+" + INF + ") de direction (Oy)");
+      }
+    }
+  }
+
+  // Asymptote ou branche parabolique en -infini
+  if (!res.hasLeft) {
+    const x1 = -1e5, x2 = -2e5, x3 = -1e7;
+    const y1 = evalF(expr, x1), y2 = evalF(expr, x2), y3 = evalF(expr, x3);
+    if (isFinite(y1) && isFinite(y2) && isFinite(y3)) {
+      const m = (y2 - y1) / (x2 - x1);
+      const p = y1 - m * x1;
+      const ecart = Math.abs(y3 - (m * x3 + p));
+      if (isFinite(m) && Math.abs(m) < 50 && isFinite(p) && Math.abs(p) < 100 && ecart < 0.05) {
+        res.hasAsympNeg = true;
+        res.mNeg = Math.round(m * 100) / 100;
+        res.pNeg = Math.round(p * 100) / 100;
+        al.push(res.mNeg === 0
+          ? "Horizontale (-" + INF + ") : y = " + res.pNeg
+          : "Oblique (-" + INF + ") : y = " + res.mNeg + "x " + (res.pNeg >= 0 ? "+ " : "- ") + Math.abs(res.pNeg));
+      } else if (Math.abs(y3 / x3) < 0.001 && Math.abs(y3) > 10) {
+        al.push("Branche parabolique (-" + INF + ") de direction (Ox)");
+      } else if (Math.abs(y3 / x3) > 1000) {
+        al.push("Branche parabolique (-" + INF + ") de direction (Oy)");
+      }
+    }
+  }
+  res.asympStr = al.length ? al.join(" | ") : "Aucune asymptote";
+  return res;
+}
+function calculerIntersections(f, g, xMin, xMax) {
+const n = 3000, dx = (xMax - xMin) / n, pts = [];
+let prev = evalF(f, xMin) - evalF(g, xMin);
+for (let i = 1; i <= n; i++) {
+const x = xMin + i * dx, vf = evalF(f, x), vg = evalF(g, x);
+if (isFinite(vf) && isFinite(vg)) {
+const d = vf - vg;
+if (isFinite(prev) && Math.abs(prev) < 200 && Math.abs(d) < 200 && ((prev <= 0 && d >= 0) || (prev >= 0 && d <= 0))) {
+let a = x - dx, b = x, da = evalF(f, a) - evalF(g, a);
+for (let s = 0; s < 16; s++) {
+const m = (a + b) / 2, dm = evalF(f, m) - evalF(g, m);
+if (Math.sign(dm) === Math.sign(da)) { a = m; da = dm; } else b = m;
+}
+let ix = Math.round(((a + b) / 2) * 100) / 100;
+if (Math.abs(ix) < 0.02) ix = 0;
+if (!pts.some(p => Math.abs(p.x - ix) < 0.12)) pts.push({ x: ix, y: Math.round(evalF(f, ix) * 100) / 100 });
+}
+prev = d;
+} else prev = NaN;
+}
+return pts;
+}
+function construireTableau(id, res, lettre) {
+  const box = document.getElementById(id);
+  if (!box) return;
+  if (!res) { box.innerHTML = ""; return; }
+
+  const DB_STYLE = "box-sizing:content-box;width:3px;border-left:1.6px solid #be2814;border-right:1.6px solid #be2814;pointer-events:none;";
+  const h = 1e-4;
+  const cols = [];
+
+  const leftX = res.hasLeft ? String(res.domMin).replace(".", ",") : "-" + INF;
+  const xG0 = res.hasLeft ? res.domMin + 0.05 : -6;
+  const xD0 = res.pts.length > 0 ? res.pts[0].x : (res.hasRight ? res.domMax - 0.05 : 6);
+  const up0 = ((evalF(res.expr, (xG0 + xD0) / 2 + h) - evalF(res.expr, (xG0 + xD0) / 2 - h)) / (2 * h)) > 0;
+  const lim0 = formatLim(evalF(res.expr, res.hasLeft ? res.domMin + 1e-6 : -1e8));
+
+  cols.push({
+    xTxt: leftX,
+    pHtml: "",
+    topTxt: !up0 ? lim0 : "",
+    midHtml: "",
+    botTxt: up0 ? lim0 : "",
+    dbLeft: res.hasLeft
+  });
+
+  for (let k = 0; k <= res.pts.length; k++) {
+    const xG = k === 0 ? (res.hasLeft ? res.domMin + 0.05 : -6) : res.pts[k - 1].x;
+    const xD = k === res.pts.length ? (res.hasRight ? res.domMax - 0.05 : 6) : res.pts[k].x;
+    const mid = (xG + xD) / 2;
+    const up = ((evalF(res.expr, mid + h) - evalF(res.expr, mid - h)) / (2 * h)) > 0;
+
+    const svgUp = '<svg width="64" height="36" viewBox="0 0 64 36"><line x1="6" y1="30" x2="56" y2="6" stroke="#1e293b" stroke-width="1.8"/><polygon points="58,5 49,5 53,12" fill="#1e293b"/></svg>';
+    const svgDn = '<svg width="64" height="36" viewBox="0 0 64 36"><line x1="6" y1="6" x2="54" y2="30" stroke="#1e293b" stroke-width="1.8"/><polygon points="58,31 53,24 49,31" fill="#1e293b"/></svg>';
+
+    cols.push({
+      xTxt: "",
+      pHtml: up ? "+" : "-",
+      topTxt: "",
+      midHtml: up ? svgUp : svgDn,
+      botTxt: ""
+    });
+
+    if (k < res.pts.length) {
+      const cp = res.pts[k];
+      const xf = String(cp.x).replace(".", ",");
+      if (cp.type === "V") {
+        const lg = evalF(res.expr, cp.x - 0.01) >= 0 ? "+" + INF : "-" + INF;
+        const xNextD = (k + 1 < res.pts.length) ? res.pts[k + 1].x : (res.hasRight ? res.domMax - 0.05 : 6);
+        const upNext = ((evalF(res.expr, (cp.x + xNextD) / 2 + h) - evalF(res.expr, (cp.x + xNextD) / 2 - h)) / (2 * h)) > 0;
+        const ld = evalF(res.expr, cp.x + 0.01) >= 0 ? "+" + INF : "-" + INF;
+
+        cols.push({
+          xTxt: xf,
+          isAsympV: true,
+          topL: up ? lg : "",
+          botL: !up ? lg : "",
+          topR: !upNext ? ld : "",
+          botR: upNext ? ld : ""
+        });
+      } else {
+        const yf = String(cp.y).replace(".", ",");
+        const dbAng = `<span style="display:inline-block;height:18px;vertical-align:middle;${DB_STYLE}"></span>`;
+        cols.push({
+          xTxt: xf,
+          pHtml: cp.ang ? dbAng : "0",
+          topTxt: up ? yf : "",
+          midHtml: "",
+          botTxt: !up ? yf : ""
+        });
+      }
+    } else {
+      const rightX = res.hasRight ? String(res.domMax).replace(".", ",") : "+" + INF;
+      const limR = formatLim(evalF(res.expr, res.hasRight ? res.domMax - 1e-6 : 1e8));
+      cols.push({
+        xTxt: rightX,
+        pHtml: "",
+        topTxt: up ? limR : "",
+        midHtml: "",
+        botTxt: !up ? limR : ""
+      });
+    }
+  }
+
+  const nbCols = cols.length;
+  let html = `<div style="display:inline-grid;grid-template-columns:56px repeat(${nbCols}, minmax(54px, auto));border:2px solid #1e293b;background:#fff;font-weight:700;font-size:0.92rem;text-align:center;margin:6px 0 14px 0;">`;
+
+  html += `<div style="background:#f1f5f9;border-right:2px solid #1e293b;border-bottom:1px solid #334155;padding:6px;">x</div>`;
+  cols.forEach(c => {
+    html += `<div style="background:#f8fafc;border-bottom:1px solid #334155;padding:6px;">${c.xTxt}</div>`;
+  });
+
+  html += `<div style="background:#f1f5f9;border-right:2px solid #1e293b;border-bottom:1px solid #334155;padding:6px;">${lettre}'(x)</div>`;
+  cols.forEach(c => {
+    if (c.isAsympV) {
+      html += `<div style="border-bottom:1px solid #334155;position:relative;"><span style="position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);${DB_STYLE}"></span></div>`;
+    } else {
+      const dbL = c.dbLeft ? `<span style="position:absolute;top:0;bottom:0;left:3px;${DB_STYLE}"></span>` : "";
+      html += `<div style="border-bottom:1px solid #334155;padding:6px;position:relative;">${dbL}${c.pHtml}</div>`;
+    }
+  });
+
+  html += `<div style="background:#f1f5f9;border-right:2px solid #1e293b;display:flex;align-items:center;justify-content:center;">${lettre}</div>`;
+  cols.forEach(c => {
+    if (c.isAsympV) {
+      html += `<div style="display:grid;grid-template-columns:1fr 1fr;min-height:84px;position:relative;">
+        <span style="position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);${DB_STYLE}"></span>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;padding:4px 6px 4px 2px;"><span>${c.topL}</span><span>${c.botL}</span></div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;padding:4px 2px 4px 6px;"><span>${c.topR}</span><span>${c.botR}</span></div>
+      </div>`;
+    } else {
+      const dbL = c.dbLeft ? `<span style="position:absolute;top:0;bottom:0;left:3px;${DB_STYLE}"></span>` : "";
+      html += `<div style="display:flex;flex-direction:column;justify-content:space-between;min-height:84px;padding:4px 6px;position:relative;">
+        ${dbL}
+        <div>${c.topTxt}</div>
+        <div style="display:flex;align-items:center;justify-content:center;">${c.midHtml}</div>
+        <div>${c.botTxt}</div>
+      </div>`;
+    }
+  });
+
+  html += `</div>`;
+  box.innerHTML = html;
+}
+let state = { resF: null, resG: null, inters: [], xMin: -6, xMax: 6, yMin: -12, yMax: 10, anim: 1, req: null, integ: null };
+
+function drawArrowLine(ctx, x1, y1, x2, y2, color, bothEnds) {
+ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 1.8;
+ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+const angle = Math.atan2(y2 - y1, x2 - x1), head = 7;
+ctx.beginPath();
+ctx.moveTo(x2, y2);
+ctx.lineTo(x2 - head * Math.cos(angle - 0.45), y2 - head * Math.sin(angle - 0.45));
+ctx.lineTo(x2 - head * Math.cos(angle + 0.45), y2 - head * Math.sin(angle + 0.45));
+ctx.fill();
+if (bothEnds) {
+const rev = angle + Math.PI;
+ctx.beginPath();
+ctx.moveTo(x1, y1);
+ctx.lineTo(x1 - head * Math.cos(rev - 0.45), y1 - head * Math.sin(rev - 0.45));
+ctx.lineTo(x1 - head * Math.cos(rev + 0.45), y1 - head * Math.sin(rev + 0.45));
+ctx.fill();
+}
+}
+function dessiner() {
+const c = document.getElementById("graphCanvas");
+if (!c) return;
+const r = c.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+c.width = r.width * dpr; c.height = r.height * dpr;
+const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+const W = r.width, H = r.height, { xMin, xMax, yMin, yMax, resF, resG, inters, anim, integ } = state;
+const pxX = x => ((x - xMin) / (xMax - xMin)) * W;
+const pxY = y => H - ((y - yMin) / (yMax - yMin)) * H;
+ctx.clearRect(0, 0, W, H);
+ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+const sx = Math.max(1, Math.round((xMax - xMin) / 14)), sy = Math.max(1, Math.round((yMax - yMin) / 10));
+for (let x = Math.ceil(xMin); x <= xMax; x += sx) { ctx.beginPath(); ctx.moveTo(pxX(x), 0); ctx.lineTo(pxX(x), H); ctx.stroke(); }
+for (let y = Math.ceil(yMin); y <= yMax; y += sy) { ctx.beginPath(); ctx.moveTo(0, pxY(y)); ctx.lineTo(W, pxY(y)); ctx.stroke(); }
+ctx.strokeStyle = "#1e293b"; ctx.fillStyle = "#1e293b"; ctx.lineWidth = 1.6; ctx.font = "11px sans-serif";
+if (yMin <= 0 && yMax >= 0) {
+const y0 = pxY(0);
+ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(W - 4, y0); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(W, y0); ctx.lineTo(W - 9, y0 - 4); ctx.lineTo(W - 9, y0 + 4); ctx.fill();
+for (let x = Math.ceil(xMin); x <= xMax; x += sx) if (x !== 0) ctx.fillText(x, pxX(x) - 4, y0 + 13);
+}
+if (xMin <= 0 && xMax >= 0) {
+const x0 = pxX(0);
+ctx.beginPath(); ctx.moveTo(x0, H); ctx.lineTo(x0, 4); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 - 4, 9); ctx.lineTo(x0 + 4, 9); ctx.fill();
+for (let y = Math.ceil(yMin); y <= yMax; y += sy) if (y !== 0) ctx.fillText(y, x0 + 5, pxY(y) + 4);
+}
+if (integ && resF) {
+const nH = 85, dxH = (integ.b - integ.a) / (nH - 1);
+ctx.strokeStyle = resG ? "rgba(46,125,50,0.35)" : "rgba(25,118,210,0.3)"; ctx.lineWidth = 2;
+for (let i = 0; i < nH; i++) {
+const x = integ.a + i * dxH, yh = evalF(resF.expr, x), yb = resG ? evalF(resG.expr, x) : 0;
+if (isFinite(yh) && isFinite(yb)) {
+ctx.beginPath(); ctx.moveTo(pxX(x), pxY(yb)); ctx.lineTo(pxX(x), pxY(yh)); ctx.stroke();
+}
+}
+}
+  const drawEl = (res, colA, colT) => {
+    if (!res) return;
+    ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = colA; ctx.lineWidth = 1.5;
+    if (res.hasAsympPos) { ctx.beginPath(); ctx.moveTo(pxX(0), pxY(res.pPos)); ctx.lineTo(pxX(xMax), pxY(res.mPos * xMax + res.pPos)); ctx.stroke(); }
+    if (res.hasAsympNeg) { ctx.beginPath(); ctx.moveTo(pxX(xMin), pxY(res.mNeg * xMin + res.pNeg)); ctx.lineTo(pxX(0), pxY(res.pNeg)); ctx.stroke(); }
+    res.verts.forEach(v => { ctx.beginPath(); ctx.moveTo(pxX(v), 0); ctx.lineTo(pxX(v), H); ctx.stroke(); });
+    ctx.restore();
+
+    const dm = (xMax - xMin) * 0.08;
+    res.pts.filter(p => p.type === "E").forEach(cp => {
+      if (!cp.ang) {
+        drawArrowLine(ctx, pxX(cp.x - dm), pxY(cp.y), pxX(cp.x + dm), pxY(cp.y), colT, true);
+      } else {
+        const lH = dm * 1.1;
+        const xG = Math.abs(cp.pG) > 12 ? cp.x : cp.x - lH;
+        const yG = Math.abs(cp.pG) > 12 ? cp.y - Math.sign(cp.pG) * 2.5 : cp.y - cp.pG * lH;
+        drawArrowLine(ctx, pxX(cp.x), pxY(cp.y), pxX(xG), pxY(yG), colT, false);
+        const xD = Math.abs(cp.pD) > 12 ? cp.x : cp.x + lH;
+        const yD = Math.abs(cp.pD) > 12 ? cp.y + Math.sign(cp.pD) * 2.5 : cp.y + cp.pD * lH;
+        drawArrowLine(ctx, pxX(cp.x), pxY(cp.y), pxX(xD), pxY(yD), colT, false);
+      }
+    });
+  };
+  drawEl(resF, "#1565c0", "#2e7d32");
+  drawEl(resG, "#d97706", "#c2185b");
+
+const xLim = xMin + (xMax - xMin) * anim;
+
+  const drawC = (res, col) => {
+    if (!res) return;
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    let pen = false;
+    const n = 1200, dx = (xMax - xMin) / n;
+
+    const xs = [];
+    for (let i = 0; i <= n; i++) xs.push(xMin + i * dx);
+    const tiny = [0.02, 0.005, 0.001, 0.0002, 0.00005, 0.000005, 0.0000005];
+    if (res.hasLeft) tiny.forEach(t => { if (res.domMin + t >= xMin && res.domMin + t <= xMax) xs.push(res.domMin + t); });
+    if (res.hasRight) tiny.forEach(t => { if (res.domMax - t >= xMin && res.domMax - t <= xMax) xs.push(res.domMax - t); });
+    xs.sort((a, b) => a - b);
+
+    let prevX = NaN, prevY = NaN;
+    for (let i = 0; i < xs.length; i++) {
+      const x = xs[i];
+      if (x > xLim) break;
+      const y = evalF(res.expr, x);
+      const nv = res.verts.some(v => Math.abs(x - v) < 1e-7);
+
+      if (!isFinite(y) || nv || Math.abs(y) > 1e6) {
+        pen = false;
+        prevX = NaN; prevY = NaN;
+        continue;
+      }
+
+      const inBounds = (y >= yMin && y <= yMax);
+      const prevInBounds = isFinite(prevY) && (prevY >= yMin && prevY <= yMax);
+
+      if (inBounds) {
+        if (!pen) {
+          if (isFinite(prevY) && !prevInBounds && Math.abs(y - prevY) < 500) {
+            const yEdge = prevY > yMax ? yMax : yMin;
+            const xEdge = prevX + (x - prevX) * ((yEdge - prevY) / (y - prevY));
+            ctx.moveTo(pxX(xEdge), pxY(yEdge));
+          } else {
+            ctx.moveTo(pxX(x), pxY(y));
+          }
+          pen = true;
+        } else {
+          ctx.lineTo(pxX(x), pxY(y));
+        }
+      } else if (pen && prevInBounds && Math.abs(y - prevY) < 500) {
+        const yEdge = y > yMax ? yMax : yMin;
+        const xEdge = prevX + (x - prevX) * ((yEdge - prevY) / (y - prevY));
+        ctx.lineTo(pxX(xEdge), pxY(yEdge));
+        pen = false;
+      } else {
+        pen = false;
+      }
+
+      prevX = x;
+      prevY = y;
+    }
+    ctx.stroke();
+  };
+drawC(resF, "#1976d2");
+drawC(resG, "#8e44ad");
+
+  if (anim >= 0.99) {
+    inters.forEach(p => {
+      ctx.fillStyle = "#d32f2f";
+      ctx.beginPath(); ctx.arc(pxX(p.x), pxY(p.y), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
+    });
+  }
+
+  // 7. Mise à jour dynamique et distincte de la légende pour f(x) et g(x)
+  const hasAsympF = Boolean(resF && (resF.hasAsympPos || resF.hasAsympNeg || resF.verts.length > 0));
+  const hasTanF = Boolean(resF && resF.pts.some(p => p.type === "E"));
+
+  const hasAsympG = Boolean(resG && (resG.hasAsympPos || resG.hasAsympNeg || resG.verts.length > 0));
+  const hasTanG = Boolean(resG && resG.pts.some(p => p.type === "E"));
+
+  const hasInter = Boolean(resG && inters && inters.length > 0);
+
+  const setVis = (id, show) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = show ? "inline-flex" : "none";
+  };
+
+  setVis("legF", Boolean(resF));
+  setVis("legAsympF", hasAsympF);
+  setVis("legTanF", hasTanF);
+  setVis("legG", Boolean(resG));
+  setVis("legAsympG", hasAsympG);
+  setVis("legTanG", hasTanG);
+  setVis("legInter", hasInter);
+}
+
+function simpson(f, g, a, b, absV) {
+const n = 1000, h = (b - a) / n; let s = 0;
+for (let i = 0; i <= n; i++) {
+const x = a + i * h, vf = evalF(f, x); if (!isFinite(vf)) return NaN;
+let v = g ? vf - evalF(g, x) : vf; if (!isFinite(v)) return NaN;
+if (absV) v = Math.abs(v);
+s += (i === 0 || i === n ? 1 : i % 2 === 1 ? 4 : 2) * v;
+}
+const r = (h / 3) * s; return absV ? Math.abs(r) : r;
+}
+function formatRowRes(label, val, isBold) {
+  return `<div style="display:grid;grid-template-columns:135px 1fr;gap:8px;padding:7px 10px;border-bottom:1px solid #e2e8f0;align-items:baseline;">
+    <span style="font-weight:600;color:#475569;font-size:0.86rem;">${label}</span>
+    <span style="color:#0f172a;font-size:0.92rem;${isBold ? "font-weight:700;" : ""}word-break:break-word;">${val}</span>
+  </div>`;
+}
+
+function majResultats() {
+  const { resF, resG, inters, integ } = state;
+
+  let hf = `<div style="border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff;">
+    <div style="background:#eff6ff;color:#1e40af;font-weight:700;padding:7px 12px;border-bottom:1px solid #bfdbfe;">Étude de f(x)</div>` +
+    formatRowRes("Fonction f(x)", resF.expr, true) +
+    formatRowRes("Domaine Df", resF.domStr, false) +
+    formatRowRes("Limites", resF.limStr, false) +
+    formatRowRes("Asymptotes", resF.asympStr, false) +
+    formatRowRes("Dérivée f'(x)", resF.derivStr, false);
+
+  if (integ) {
+    hf += formatRowRes(`Intégrale [${integ.a} ; ${integ.b}]`, integ.intStr, true) +
+          formatRowRes("Aire géométrique", integ.aireStr, true);
+  }
+  hf += `</div>`;
+  document.getElementById("tableResF").outerHTML = `<div id="tableResF">${hf}</div>`;
+
+  const elG = document.getElementById("tableResG");
+  if (resG) {
+    const interTxt = inters.length ? inters.map(p => `(${p.x} ; ${p.y})`).join("  |  ") : "Aucune intersection";
+    let hg = `<div style="border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff;">
+      <div style="background:#f5f3ff;color:#6b21a8;font-weight:700;padding:7px 12px;border-bottom:1px solid #ddd6fe;">Étude de g(x) &amp; Intersections</div>` +
+      formatRowRes("Fonction g(x)", resG.expr, true) +
+      formatRowRes("Domaine Dg", resG.domStr, false) +
+      formatRowRes("Limites", resG.limStr, false) +
+      formatRowRes("Asymptotes", resG.asympStr, false) +
+      formatRowRes("Dérivée g'(x)", resG.derivStr, false) +
+      formatRowRes("Intersections", interTxt, true) +
+      `</div>`;
+    elG.outerHTML = `<div id="tableResG">${hg}</div>`;
+  } else {
+    elG.outerHTML = `<div id="tableResG"></div>`;
+  }
+}
+function relancerAnimation() {
+  if (!state.resF) return;
+  if (state.req) cancelAnimationFrame(state.req);
+  state.anim = 0;
+
+  const vit = Number(document.getElementById("vitesse").value) || 5;
+  const badge = document.getElementById("vitVal");
+  if (badge) badge.textContent = vit;
+
+  // Duree : de 9,0 secondes (vitesse 1) a 0,8 seconde (vitesse 10)
+  const dur = 9000 - (vit - 1) * 910;
+  const t0 = performance.now();
+
+  function step(now) {
+    state.anim = Math.min(1, (now - t0) / dur);
+    dessiner();
+    if (state.anim < 1) state.req = requestAnimationFrame(step);
+  }
+  state.req = requestAnimationFrame(step);
+}
+
+function lancerEtudeComplexe() {
+const ef = document.getElementById("exprF").value.trim();
+const eg = document.getElementById("exprG").value.trim();
+if (!ef) return;
+state.resF = analyserFonction(ef);
+state.resG = eg ? analyserFonction(eg) : null;
+state.inters = state.resG ? calculerIntersections(ef, eg, -15, 15) : [];
+state.integ = null;
+let xL = -5, xH = 5;
+if (state.resF.hasLeft) xL = Math.min(xL, state.resF.domMin - 1);
+if (state.resF.hasRight) xH = Math.max(xH, state.resF.domMax + 1);
+state.resF.pts.forEach(p => { xL = Math.min(xL, p.x - 2.5); xH = Math.max(xH, p.x + 2.5); });
+if (state.resG) state.resG.pts.forEach(p => { xL = Math.min(xL, p.x - 2.5); xH = Math.max(xH, p.x + 2.5); });
+state.inters.forEach(p => { xL = Math.min(xL, p.x - 2); xH = Math.max(xH, p.x + 2); });
+state.xMin = Math.floor(xL); state.xMax = Math.ceil(xH);
+let yL = Infinity, yH = -Infinity;
+const nY = 250, dxY = (state.xMax - state.xMin) / nY;
+for (let i = 0; i <= nY; i++) {
+const x = state.xMin + i * dxY;
+if (!state.resF.verts.some(v => Math.abs(x - v) < dxY * 1.5)) {
+const yf = evalF(ef, x);
+if (isFinite(yf) && Math.abs(yf) < 14) { yL = Math.min(yL, yf); yH = Math.max(yH, yf); }
+}
+if (state.resG && !state.resG.verts.some(v => Math.abs(x - v) < dxY * 1.5)) {
+const yg = evalF(eg, x);
+if (isFinite(yg) && Math.abs(yg) < 14) { yL = Math.min(yL, yg); yH = Math.max(yH, yg); }
+}
+}
+state.resF.pts.filter(p => p.type === "E" && Math.abs(p.y) < 35).forEach(p => { yL = Math.min(yL, p.y); yH = Math.max(yH, p.y); });
+if (state.resG) state.resG.pts.filter(p => p.type === "E" && Math.abs(p.y) < 35).forEach(p => { yL = Math.min(yL, p.y); yH = Math.max(yH, p.y); });
+if (!isFinite(yL) || yH <= yL) { yL = -8; yH = 8; }
+const margeY = Math.max(1.5, (yH - yL) * 0.18);
+state.yMin = Math.floor(yL - margeY);
+state.yMax = Math.ceil(yH + margeY);
+majResultats();
+document.getElementById("varTitleF").textContent = "Tableau de variations de f : " + ef;
+construireTableau("varBoxF", state.resF, "f");
+document.getElementById("varTitleG").textContent = state.resG ? "Tableau de variations de g : " + eg : "";
+construireTableau("varBoxG", state.resG, "g");
+relancerAnimation();
+}
+function calculerEtTracerIntegrale() {
+if (!state.resF) lancerEtudeComplexe();
+const a = parseFloat(document.getElementById("borneA").value);
+const b = parseFloat(document.getElementById("borneB").value);
+if (isNaN(a) || isNaN(b)) return;
+const inf = simpson(state.resF.expr, "", a, b, false);
+const air = simpson(state.resF.expr, "", a, b, true);
+let aireStr = isFinite(air) ? (Math.round(air * 10000) / 10000) + " u.a." : "Non d\u00e9finie";
+if (state.resG && isFinite(air)) {
+const afg = simpson(state.resF.expr, state.resG.expr, a, b, true);
+if (isFinite(afg)) aireStr += " | Aire(f,g) = " + (Math.round(afg * 10000) / 10000) + " u.a.";
+}
+state.integ = isFinite(inf) ? { a, b, intStr: Math.round(inf * 10000) / 10000, aireStr } : null;
+majResultats();
+dessiner();
+}
+function initApp() {
+document.getElementById("btnRun").addEventListener("click", lancerEtudeComplexe);
+document.getElementById("btnAnim").addEventListener("click", relancerAnimation);
+document.getElementById("btnInt").addEventListener("click", calculerEtTracerIntegrale);
+document.getElementById("btnExp").addEventListener("click", () => window.print());
+lancerEtudeComplexe();
+}
+window.addEventListener("resize", dessiner);
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", initApp);
+} else {
+initApp();
+}
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((err) => console.warn(err));
+  });
+}
+
+</script>
+</body>
+</html>
